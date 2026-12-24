@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.5 system-ui, sans-serif;
+  color: #172d29;
+  background: #eaf1ed;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  width: min(100% - 2rem, 44rem);
+  margin: clamp(1rem, 6vw, 4rem) auto;
+  padding: clamp(1rem, 5vw, 2.5rem);
+  border: 1px solid #c6d9d0;
+  border-top: 5px solid #17604e;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+
+section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #c6d9d0;
+}
+
+label { font-weight: 600; }
+
+.form-row, .filters { display: flex; gap: .5rem; }
+.form-row { margin-top: .35rem; }
+.filters { flex-wrap: wrap; }
+
+input, button { font: inherit; }
+
+input[type="text"], button {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid #648477;
+  border-radius: .5rem;
+}
+
+input[type="text"] { flex: 1; min-width: 0; width: 100%; }
+input[aria-invalid="true"] { border-color: #9c2c26; }
+
+button {
+  background: #f0f7f3;
+  color: #174639;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button[type="submit"], button[aria-pressed="true"] {
+  background: #17604e;
+  border-color: #17604e;
+  color: #fff;
+}
+
+:focus-visible { outline: 3px solid #8a4300; outline-offset: 3px; }
+
+.hint, .error { margin: .4rem 0 0; font-size: .9rem; }
+.hint { color: #4a6058; }
+.error { color: #9c2c26; }
+.error:empty { margin: 0; }
+
+ul { padding: 0; margin: .65rem 0 0; list-style: none; }
+li + li { margin-top: .4rem; }
+
+li label {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .65rem .75rem;
+  border: 1px solid #dae7e0;
+  border-radius: .5rem;
+  background: #f7faf8;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+li span { min-width: 0; overflow-wrap: anywhere; }
+li input { flex: none; width: 1.2rem; height: 1.2rem; margin: .17rem 0 0; accent-color: #17604e; }
+li input:checked + span { color: #4a6058; text-decoration: line-through; }
+
+@media (max-width: 26rem) {
+  .form-row { flex-direction: column; }
+}

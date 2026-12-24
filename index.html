@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учебный трекер задач</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Учебный трекер задач</h1>
+    <form id="task-form" novalidate>
+      <label for="task-title">Название задачи</label>
+      <div class="form-row">
+        <input id="task-title" type="text" required autocomplete="off"
+               aria-describedby="title-hint title-error">
+        <button type="submit">Добавить</button>
+      </div>
+      <p id="title-hint" class="hint">0 / 200 символов</p>
+      <p id="title-error" class="error" role="alert"></p>
+    </form>
+
+    <p id="storage-error" class="error" role="alert"></p>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading" tabindex="-1">Задачи</h2>
+      <div id="filters" class="filters" role="group" aria-label="Фильтр задач">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+        <button type="button" data-filter="done" aria-pressed="false">Готовые</button>
+      </div>
+      <p id="list-status" class="hint" role="status"></p>
+      <ul id="tasks"></ul>
+    </section>
+  </main>
+</body>
+</html>
